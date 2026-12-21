@@ -1,3 +1,5 @@
+const mongoose=require("mongoose")
+
 const userSchema = new mongoose.Schema({
 
   name: {
@@ -17,15 +19,13 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
-    select: false
+   
   },
 
-  role: {
-    type: String,
-    enum: ["user", "admin"],
-    default: "user"
-  }
+  
 
 }, {
   timestamps: true
 });
+const User = mongoose.model("User", userSchema);
+module.exports = User;
