@@ -11,6 +11,7 @@ app.use(express.json());
 app.use("/api/auth", authRoutes);
 
 
+
 app.get("/", (req, res) => {
     res.send("Hello Backend!");
 });
